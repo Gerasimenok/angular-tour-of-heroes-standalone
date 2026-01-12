@@ -1,0 +1,312 @@
+<div class="rxjs-demo">
+  <h2>RxJS Operators Demonstration</h2>
+
+  <div class="controls">
+    <button (click)="clearAllResults()" class="clear-btn">
+      Clear All Results
+    </button>
+    <button (click)="clearLogs()" class="clear-btn">Clear Logs</button>
+  </div>
+
+  <div class="demo-sections">
+    <!-- Section 1: Basic Operators -->
+    <div class="demo-section">
+      <h3>1. Basic Operators</h3>
+      <div class="operator-group">
+        <div class="operator">
+          <h4>Map</h4>
+          <p>Transform data values</p>
+          <button (click)="demoMap()" [class.active]="activeDemo === 'map'">
+            Run Map
+          </button>
+          <div *ngIf="mapResult.length" class="result">
+            <strong>Result:</strong> {{ mapResult.join(", ") }}
+          </div>
+        </div>
+
+        <div class="operator">
+          <h4>Filter</h4>
+          <p>Filter data based on condition</p>
+          <button
+            (click)="demoFilter()"
+            [class.active]="activeDemo === 'filter'"
+          >
+            Run Filter
+          </button>
+          <div *ngIf="filterResult.length" class="result">
+            <strong>Result (ID ≥ 15):</strong>
+            <ul>
+              <li *ngFor="let hero of filterResult">
+                {{ hero.name }} (ID: {{ hero.id }})
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Higher-Order Mapping -->
+    <div class="demo-section">
+      <h3>2. Higher-Order Mapping</h3>
+      <div class="operator-group">
+        <div class="operator">
+          <h4>SwitchMap</h4>
+          <p>Cancel previous, use latest</p>
+          <button
+            (click)="demoSwitchMap()"
+            [class.active]="activeDemo === 'switchMap'"
+          >
+            Run SwitchMap
+          </button>
+          <div *ngIf="switchMapResult" class="result">
+            <strong>Result:</strong> {{ switchMapResult }}
+          </div>
+        </div>
+
+        <div class="operator">
+          <h4>MergeMap</h4>
+          <p>Parallel execution</p>
+          <button
+            (click)="demoMergeMap()"
+            [class.active]="activeDemo === 'mergeMap'"
+          >
+            Run MergeMap
+          </button>
+          <div *ngIf="mergeMapResult.length" class="result">
+            <strong>Result:</strong> {{ mergeMapResult.join(", ") }}
+          </div>
+        </div>
+
+        <div class="operator">
+          <h4>ConcatMap</h4>
+          <p>Sequential execution</p>
+          <button
+            (click)="demoConcatMap()"
+            [class.active]="activeDemo === 'concatMap'"
+          >
+            Run ConcatMap
+          </button>
+          <div *ngIf="concatMapResult.length" class="result">
+            <strong>Result:</strong> {{ concatMapResult.join(", ") }}
+          </div>
+        </div>
+
+        <div class="operator">
+          <h4>ExhaustMap</h4>
+          <p>Ignore during execution</p>
+          <button
+            (click)="demoExhaustMap()"
+            [class.active]="activeDemo === 'exhaustMap'"
+          >
+            Run ExhaustMap
+          </button>
+          <div *ngIf="exhaustMapResult" class="result">
+            <strong>Result:</strong> {{ exhaustMapResult }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Time-Based Operators -->
+    <div class="demo-section">
+      <h3>3. Time-Based Operators</h3>
+      <div class="operator-group">
+        <div class="operator">
+          <h4>DebounceTime</h4>
+          <p>Wait for pause in events</p>
+          <button
+            (click)="demoDebounceTime()"
+            [class.active]="activeDemo === 'debounceTime'"
+          >
+            Run DebounceTime
+          </button>
+          <div *ngIf="debounceTimeResult.length" class="result">
+            <strong>Result:</strong> {{ debounceTimeResult.join(" → ") }}
+          </div>
+        </div>
+
+        <div class="operator">
+          <h4>ThrottleTime</h4>
+          <p>Limit event rate</p>
+          <button
+            (click)="demoThrottleTime()"
+            [class.active]="activeDemo === 'throttleTime'"
+          >
+            Run ThrottleTime
+          </button>
+          <div *ngIf="throttleTimeResult.length" class="result">
+            <strong>Result:</strong> {{ throttleTimeResult.join(", ") }}
+          </div>
+        </div>
+
+        <div class="operator">
+          <h4>DistinctUntilChanged</h4>
+          <p>Only emit when changed</p>
+          <button
+            (click)="demoDistinctUntilChanged()"
+            [class.active]="activeDemo === 'distinctUntilChanged'"
+          >
+            Run Distinct
+          </button>
+          <div *ngIf="distinctUntilChangedResult.length" class="result">
+            <strong>Result:</strong>
+            {{ distinctUntilChangedResult.join(" → ") }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4: Error Handling -->
+    <div class="demo-section">
+      <h3>4. Error Handling</h3>
+      <div class="operator-group">
+        <div class="operator">
+          <h4>CatchError</h4>
+          <p>Handle errors gracefully</p>
+          <button
+            (click)="demoCatchError()"
+            [class.active]="activeDemo === 'catchError'"
+          >
+            Run CatchError
+          </button>
+          <div *ngIf="catchErrorResult" class="result">
+            <strong>Result:</strong> {{ catchErrorResult }}
+          </div>
+        </div>
+
+        <div class="operator">
+          <h4>Retry</h4>
+          <p>Retry on failure</p>
+          <button (click)="demoRetry()" [class.active]="activeDemo === 'retry'">
+            Run Retry
+          </button>
+          <div *ngIf="retryResult" class="result">
+            <strong>Result:</strong> {{ retryResult }}
+          </div>
+        </div>
+
+        <div class="operator">
+          <h4>Finalize</h4>
+          <p>Always execute cleanup</p>
+          <button
+            (click)="demoFinalize()"
+            [class.active]="activeDemo === 'finalize'"
+          >
+            Run Finalize
+          </button>
+          <div *ngIf="finalizeResult" class="result">
+            <strong>Result:</strong> {{ finalizeResult }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 5: Combination Operators -->
+    <div class="demo-section">
+      <h3>5. Combination Operators</h3>
+      <div class="operator-group">
+        <div class="operator">
+          <h4>CombineLatest</h4>
+          <p>Combine latest values</p>
+          <button
+            (click)="demoCombineLatest()"
+            [class.active]="activeDemo === 'combineLatest'"
+          >
+            Run CombineLatest
+          </button>
+          <div *ngIf="combineLatestResult" class="result">
+            <strong>Result:</strong> {{ combineLatestResult.heroes }} heroes,
+            {{ combineLatestResult.messages }} messages
+          </div>
+        </div>
+
+        <div class="operator">
+          <h4>ForkJoin</h4>
+          <p>Wait for all to complete</p>
+          <button
+            (click)="demoForkJoin()"
+            [class.active]="activeDemo === 'forkJoin'"
+          >
+            Run ForkJoin
+          </button>
+          <div *ngIf="forkJoinResult" class="result">
+            <strong>Result:</strong> {{ forkJoinResult.total }} total,
+            {{ forkJoinResult.top }} top
+          </div>
+        </div>
+
+        <div class="operator">
+          <h4>Zip</h4>
+          <p>Pairwise combination</p>
+          <button (click)="demoZip()" [class.active]="activeDemo === 'zip'">
+            Run Zip
+          </button>
+          <div *ngIf="zipResult.length" class="result">
+            <strong>Result:</strong> {{ zipResult.join(", ") }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 6: Join Operators -->
+    <div class="demo-section">
+      <h3>6. Join Operators</h3>
+      <div class="operator-group">
+        <div class="operator">
+          <h4>Merge</h4>
+          <p>Merge multiple streams</p>
+          <button (click)="demoMerge()" [class.active]="activeDemo === 'merge'">
+            Run Merge
+          </button>
+          <div *ngIf="mergeResult.length" class="result">
+            <strong>Result:</strong> {{ mergeResult.length }} items merged
+          </div>
+        </div>
+
+        <div class="operator">
+          <h4>Concat</h4>
+          <p>Concatenate streams</p>
+          <button
+            (click)="demoConcat()"
+            [class.active]="activeDemo === 'concat'"
+          >
+            Run Concat
+          </button>
+          <div *ngIf="concatResult.length" class="result">
+            <strong>Result:</strong> {{ concatResult.length }} items
+            concatenated
+          </div>
+        </div>
+
+        <div class="operator">
+          <h4>Race</h4>
+          <p>First emitted value wins</p>
+          <button (click)="demoRace()" [class.active]="activeDemo === 'race'">
+            Run Race
+          </button>
+          <div *ngIf="raceResult" class="result">
+            <strong>Result:</strong> {{ raceResult.name }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Execution Logs -->
+  <div class="logs-section">
+    <h3>Execution Logs</h3>
+    <div class="log-container">
+      <div *ngFor="let log of logs" class="log-entry">
+        {{ log }}
+      </div>
+      <div *ngIf="logs.length === 0" class="empty-logs">
+        No logs yet. Run some demos!
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <p>Running demo...</p>
+  </div>
+</div>
